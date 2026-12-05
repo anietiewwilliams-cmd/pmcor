@@ -1,7 +1,7 @@
 {
   "name": "Ch4 anti-Markovnikov hydroamination (2-MeTHF)",
   "mode": "batch",
-  "source": "Williams PhD thesis, Ch. 4, Sections 4.4-4.5; 4-methylstyrene + pyrrolidine 1.5 equiv, Li 1.0 equiv, 2-MeTHF 0.25 M, sonication, rt, 30 min",
+  "source": "A. W. Williams and K. M. Gilmore, Org. Biomol. Chem., 2026, DOI: 10.1039/D5OB01936B (optimised conditions); 4-methylstyrene + pyrrolidine 1.5 equiv, Li 1.0 equiv, 2-MeTHF 0.25 M, sonication, rt, 30 min",
   "basis": "1.00 mmol 4-methylstyrene",
   "declared_boundary": [
     "reaction"

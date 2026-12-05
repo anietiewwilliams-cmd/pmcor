@@ -1,0 +1,122 @@
+{
+  "name": "DHAA to artemisinin, TPP / ambient air, flow (live record, PROVISIONAL)",
+  "mode": "flow",
+  "source": "Live run, V. Kamya / A. W. Williams, December 2026. ALL QUANTITIES PROVISIONAL: standard reagent amounts entered pending the measured inventory.",
+  "declared_boundary": [
+    "reaction",
+    "workup",
+    "purification"
+  ],
+  "materials": [
+    {
+      "name": "dihydroartemisinic acid (DHAA)",
+      "mass_g": 2.36,
+      "formula": "C15H24O2",
+      "role": "reactant",
+      "assumed": true,
+      "note": "10 mmol x 236.35"
+    },
+    {
+      "name": "tetraphenylporphyrin (TPP)",
+      "mass_g": 0.015,
+      "role": "catalyst",
+      "assumed": true,
+      "note": "0.25 mol%"
+    },
+    {
+      "name": "trifluoroacetic acid",
+      "mass_g": 0.57,
+      "role": "reagent",
+      "assumed": true,
+      "note": "0.5 equiv x 114.02"
+    },
+    {
+      "name": "toluene",
+      "volume_mL": 20,
+      "role": "solvent",
+      "assumed": true,
+      "note": "0.5 M in DHAA"
+    },
+    {
+      "name": "O2 (from ambient air)",
+      "mass_g": 0.48,
+      "role": "reactant",
+      "assumed": true,
+      "note": "air not charged as mass"
+    },
+    {
+      "name": "sodium bicarbonate solution",
+      "volume_mL": 30,
+      "density": 1.0,
+      "stage": "workup",
+      "role": "quench_solvent",
+      "is_water": true,
+      "assumed": true
+    },
+    {
+      "name": "ethyl acetate",
+      "volume_mL": 60,
+      "stage": "workup",
+      "role": "extraction",
+      "assumed": true
+    },
+    {
+      "name": "sodium sulfate",
+      "mass_g": 4.0,
+      "stage": "workup",
+      "role": "drying_agent",
+      "assumed": true
+    },
+    {
+      "name": "silica gel",
+      "mass_g": 50,
+      "stage": "purification",
+      "role": "stationary_phase",
+      "assumed": true
+    },
+    {
+      "name": "hexane",
+      "volume_mL": 150,
+      "stage": "purification",
+      "role": "eluent",
+      "assumed": true
+    },
+    {
+      "name": "ethyl acetate",
+      "volume_mL": 50,
+      "stage": "purification",
+      "role": "eluent",
+      "assumed": true
+    }
+  ],
+  "product": {
+    "name": "artemisinin",
+    "formula": "C15H22O5",
+    "yield_pct": 76,
+    "limiting_mmol": 10,
+    "yield_type": "isolated"
+  },
+  "ae_reactants": [
+    {
+      "formula": "C15H24O2"
+    },
+    {
+      "formula": "O2"
+    },
+    {
+      "formula": "O2"
+    }
+  ],
+  "energy": [
+    {
+      "device": "visible LED array",
+      "power_W": 50,
+      "duration_h": 2,
+      "source": "assumed"
+    }
+  ],
+  "notes": [
+    "PROVISIONAL. Yield 76% as reported by V. Kamya; all masses and volumes are standard amounts, not measurements."
+  ],
+  "provisional": true
+}

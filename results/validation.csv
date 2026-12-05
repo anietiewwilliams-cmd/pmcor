@@ -1,0 +1,5 @@
+record,process,reported_reaction,reported_workup,reported_total,pmcor_reaction,pmcor_workup,pmcor_total
+lit_prieschl_flow_esi,"Ru-MACHO hydrogenation, flow (Prieschl 2020)",6,8,14,6.5,8.2,14.7
+lit_prieschl_LAH_esi,"LiAlH4 reduction, batch (Prieschl 2020)",10,41,52,10.3,39.0,49.3
+lit_prieschl_NaBH4_esi,"NaBH4 reduction, batch (Prieschl 2020)",23,110,133,23.1,108.4,131.4
+lit_zielke_hu331_flow_esi,"CBD to HU-331, flow (Zielke 2025)",10.1,27.9,37.9,10.3,24.7,35.0

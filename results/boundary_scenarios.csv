@@ -1,0 +1,13 @@
+comparison,scenario,description,batch_boundary,flow_boundary,batch_pmi,flow_pmi,ratio_batch_over_flow,favoured,symmetric
+Flow vs LiAlH4 batch (Prieschl 2020),A,"reaction step, both routes",reaction,reaction,10.294818181818183,6.487423357664234,1.5868886018754884,flow,True
+Flow vs LiAlH4 batch (Prieschl 2020),C,"reaction + workup/purification, both routes",reaction+workup+purification,reaction+workup+purification,49.329727272727276,14.734868613138687,3.3478226761208636,flow,True
+Flow vs LiAlH4 batch (Prieschl 2020),B1,post-reaction stages charged to batch only,reaction+workup+purification,reaction,49.329727272727276,6.487423357664234,7.603901356992402,flow,False
+Flow vs LiAlH4 batch (Prieschl 2020),B2,post-reaction stages charged to flow only,reaction,reaction+workup+purification,10.294818181818183,14.734868613138687,0.6986705108886122,batch,False
+Flow vs NaBH4 batch (Prieschl 2020),A,"reaction step, both routes",reaction,reaction,23.05781584582441,6.487423357664234,3.55423325634883,flow,True
+Flow vs NaBH4 batch (Prieschl 2020),C,"reaction + workup/purification, both routes",reaction+workup+purification,reaction+workup+purification,131.43147751605994,14.734868613138687,8.919759040054556,flow,True
+Flow vs NaBH4 batch (Prieschl 2020),B1,post-reaction stages charged to batch only,reaction+workup+purification,reaction,131.43147751605994,6.487423357664234,20.25942662748947,flow,False
+Flow vs NaBH4 batch (Prieschl 2020),B2,post-reaction stages charged to flow only,reaction,reaction+workup+purification,23.05781584582441,14.734868613138687,1.564847061158345,flow,False
+"CBD to HU-331, flow vs batch (Zielke 2025)",A,"reaction step, both routes",reaction,reaction,224.0,10.279315908357535,21.791333391931087,flow,True
+"CBD to HU-331, flow vs batch (Zielke 2025)",C,"reaction + workup/purification, both routes",reaction+workup+purification,reaction+workup+purification,787.0,34.97954178767345,22.498865330401024,flow,True
+"CBD to HU-331, flow vs batch (Zielke 2025)",B1,post-reaction stages charged to batch only,reaction+workup+purification,reaction,787.0,10.279315908357535,76.56151508682932,flow,False
+"CBD to HU-331, flow vs batch (Zielke 2025)",B2,post-reaction stages charged to flow only,reaction,reaction+workup+purification,224.0,34.97954178767345,6.403743118182756,flow,False

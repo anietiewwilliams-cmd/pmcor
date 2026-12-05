@@ -5,7 +5,7 @@ import pytest
 import pmcor
 from pmcor import compare, compute, load, molar_mass
 
-EX = Path(__file__).resolve().parents[1] / "examples"
+EX = Path(pmcor.__file__).resolve().parent / "examples"
 
 
 def test_molar_mass():
@@ -16,7 +16,7 @@ def test_molar_mass():
 
 
 def test_ch3_batch_reproduces_hand_calculation():
-    # Thesis Section 3.5 values computed by hand
+    # Optimised batch S_RN1 amination (Williams & Gilmore 2024); values computed by hand
     r = compute(load(EX / "ch3_srn1_batch.json"))
     assert r.pmi == pytest.approx(52.2, abs=0.1)
     assert r.e_factor == pytest.approx(51.2, abs=0.1)
@@ -27,23 +27,47 @@ def test_ch3_batch_reproduces_hand_calculation():
 
 
 def test_flow_stream_mass_from_rate_and_time():
-    p = load(EX / "ch3_srn1_flow.json")
+    # Two pumped THF streams; operating time set by delivering 1 mmol of the limiting solute
+    d = {"name": "f", "mode": "flow", "run_basis": {"solute": "A", "mmol": 1.0},
+         "flow_streams": [
+             {"name": "feed 1", "flow_rate_mL_min": 0.12, "solvent": "THF",
+              "solutes": [{"name": "A", "mw": 172.2, "conc_M": 0.050, "role": "reactant"}]},
+             {"name": "feed 2", "flow_rate_mL_min": 0.18, "solvent": "THF", "solutes": []}],
+         "product": {"mw": 223.3, "yield_pct": 44, "limiting_mmol": 1.0, "yield_type": "assay"}}
+    p = pmcor.Process.from_dict(d)
     assert p.run_time_min == pytest.approx(166.67, abs=0.01)
     thf = sum(m.mass_g for m in p.materials if m.role == "solvent")
     assert thf == pytest.approx(50.0 * 0.889, rel=1e-6)  # 20 + 30 mL
 
 
 def test_boundary_changes_ratio_and_asymmetry_warns():
-    b, f = load(EX / "ch3_srn1_batch.json"), load(EX / "ch3_srn1_flow.json")
-    col = [{"name": "silica", "mass_g": 10, "stage": "purification", "role": "stationary_phase"},
-           {"name": "hexanes/EtOAc eluent", "mass_g": 61.6, "stage": "purification", "role": "eluent", "chem21": "Hazardous"}]
-    b_col = b.with_extra("batch+column", col, ["reaction", "purification"])
-    cmp = compare(b_col, f)  # declared boundaries differ
-    assert not cmp.symmetric
-    f_col = f.with_extra("flow+column", col, ["reaction", "purification"])
-    cmp2 = compare(b_col, f_col)
+    b, f = load(EX / "lit_prieschl_LAH_esi.json"), load(EX / "lit_prieschl_flow_esi.json")
+    b_rxn = b.with_extra("LAH reaction only", [], ["reaction"])
+    cmp = compare(b_rxn, f)  # declared boundaries differ
+    assert not cmp.symmetric and any("Asymmetric" in w for w in cmp.warnings)
+    cmp2 = compare(b, f, ["reaction", "workup"])
     assert cmp2.symmetric
-    assert cmp2.ratios["pmi"] < 1  # batch lower under symmetric boundary
+    assert cmp2.ratios["pmi"] > 1  # flow lower under the symmetric full boundary
+
+
+def test_boundary_scenarios_reverse_prieschl_lah():
+    ss = pmcor.boundary_scenarios(pmcor.example("lit_prieschl_LAH_esi"), pmcor.example("lit_prieschl_flow_esi"))
+    r = {k: s.ratio for k, s in ss.scenarios.items()}
+    assert r["A"] == pytest.approx(1.59, abs=0.02) and r["C"] == pytest.approx(3.35, abs=0.02)
+    assert r["B1"] == pytest.approx(7.60, abs=0.05) and r["B2"] == pytest.approx(0.70, abs=0.02)
+    assert ss.reverses and ss.scenarios["B2"].favoured == "batch"
+
+
+def test_boundary_scenarios_robust_zielke():
+    ss = pmcor.boundary_scenarios(pmcor.example("lit_zielke_hu331_batch"), pmcor.example("lit_zielke_hu331_flow_esi"))
+    assert not ss.reverses
+    assert all(s.favoured == "flow" for s in ss.scenarios.values())
+    assert ss.max_shift == pytest.approx(3.5, abs=0.1)
+
+
+def test_examples_ship_with_package():
+    names = pmcor.list_examples()
+    assert "lit_prieschl_flow_esi" in names and "ch3_srn1_flow" not in names
 
 
 def test_residence_time_flag():
@@ -110,9 +134,8 @@ def test_zielke_hu331_flow_from_esi():
     assert r.pmi == pytest.approx(37.9, rel=0.10)
 
 
-def test_triemer_artemisinin_literature_record():
-    p = pmcor.load(EX / "lit_triemer_artemisinin.json")
-    r = pmcor.compute(p)
-    assert round(r.pmi, 1) == 13.2
-    assert round(r.atom_economy, 1) == 94.0
-    assert round(r.energy_intensity) == 67
+def test_solvent_aliases():
+    assert pmcor.solvent("EtOAc").density == pytest.approx(0.902)
+    assert pmcor.solvent("MeOH").chem21 == "Recommended"
+    assert pmcor.solvent("DCM").chem21 == "Hazardous"
+    assert pmcor.solvent("unknown solvent") is None

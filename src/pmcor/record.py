@@ -234,7 +234,7 @@ class Process:
 
 
 def load(path) -> Process:
-    return Process.from_dict(json.loads(Path(path).read_text()))
+    return Process.from_dict(json.loads(Path(path).read_text(encoding="utf-8")))
 
 
 def load_many(paths) -> Dict[str, Process]:

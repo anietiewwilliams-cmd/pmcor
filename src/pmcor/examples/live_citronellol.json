@@ -1,0 +1,138 @@
+{
+  "name": "Citronellol photooxidation to rose oxide, flow (live record, PROVISIONAL)",
+  "mode": "flow",
+  "source": "Live run, V. Kamya / A. W. Williams, December 2026. ALL QUANTITIES PROVISIONAL: standard reagent amounts entered pending the measured inventory.",
+  "declared_boundary": [
+    "reaction",
+    "workup",
+    "purification"
+  ],
+  "materials": [
+    {
+      "name": "citronellol",
+      "mass_g": 3.13,
+      "formula": "C10H20O",
+      "role": "reactant",
+      "assumed": true,
+      "note": "20 mmol x 156.27"
+    },
+    {
+      "name": "tetraphenylporphyrin (TPP)",
+      "mass_g": 0.031,
+      "role": "catalyst",
+      "assumed": true,
+      "note": "0.25 mol% x 614.74"
+    },
+    {
+      "name": "acetone",
+      "volume_mL": 40,
+      "role": "solvent",
+      "assumed": true,
+      "note": "0.5 M in citronellol"
+    },
+    {
+      "name": "O2 (from ambient air)",
+      "mass_g": 0.77,
+      "role": "reactant",
+      "assumed": true,
+      "note": "~1.2 equiv O2 delivered; air not charged as mass"
+    },
+    {
+      "name": "sodium sulfite",
+      "mass_g": 5.04,
+      "stage": "workup",
+      "role": "reagent",
+      "assumed": true,
+      "note": "2 equiv x 126.04"
+    },
+    {
+      "name": "water (sulfite solution)",
+      "volume_mL": 50,
+      "density": 1.0,
+      "stage": "workup",
+      "role": "solvent",
+      "is_water": true,
+      "assumed": true
+    },
+    {
+      "name": "ethyl acetate",
+      "volume_mL": 90,
+      "stage": "workup",
+      "role": "extraction",
+      "assumed": true,
+      "note": "3 x 30 mL"
+    },
+    {
+      "name": "brine",
+      "volume_mL": 30,
+      "density": 1.0,
+      "stage": "workup",
+      "role": "wash",
+      "is_water": true,
+      "assumed": true
+    },
+    {
+      "name": "sodium sulfate",
+      "mass_g": 5.0,
+      "stage": "workup",
+      "role": "drying_agent",
+      "assumed": true
+    },
+    {
+      "name": "sulfuric acid",
+      "mass_g": 0.2,
+      "stage": "purification",
+      "role": "reagent",
+      "assumed": true,
+      "note": "cyclodehydration to rose oxide; 0.1 equiv"
+    },
+    {
+      "name": "silica gel",
+      "mass_g": 60,
+      "stage": "purification",
+      "role": "stationary_phase",
+      "assumed": true
+    },
+    {
+      "name": "hexane",
+      "volume_mL": 200,
+      "stage": "purification",
+      "role": "eluent",
+      "assumed": true
+    },
+    {
+      "name": "ethyl acetate",
+      "volume_mL": 50,
+      "stage": "purification",
+      "role": "eluent",
+      "assumed": true
+    }
+  ],
+  "product": {
+    "name": "rose oxide",
+    "formula": "C10H18O",
+    "yield_pct": 60,
+    "limiting_mmol": 20,
+    "yield_type": "isolated"
+  },
+  "ae_reactants": [
+    {
+      "formula": "C10H20O"
+    },
+    {
+      "formula": "O2"
+    }
+  ],
+  "energy": [
+    {
+      "device": "427 nm LED array",
+      "power_W": 50,
+      "duration_h": 2,
+      "source": "assumed"
+    }
+  ],
+  "notes": [
+    "PROVISIONAL. Every quantity is a standard amount, not a measurement. Replace with the measured inventory before any value is quoted."
+  ],
+  "provisional": true
+}

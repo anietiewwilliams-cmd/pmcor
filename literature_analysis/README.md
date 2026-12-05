@@ -1,6 +1,6 @@
 # Literature analysis: the metrics gap
 
-Scripts and data behind the literature survey in the Perspective (main-text Fig. 2 and 3; ESI section S1).
+Scripts and data behind the literature survey in the article (main-text Fig. 2 and 3; ESI section S1).
 
 ## What is here
 
@@ -12,7 +12,7 @@ Scripts and data behind the literature survey in the Perspective (main-text Fig.
 | `03_fulltext.py` | Extracts text from the PDFs and classifies the full texts. |
 | `04_sensitivity.py` | Reference-list exclusion, broader metric definitions, paired comparison, retrieval bias and publisher mix. |
 | `05_all_records_access.py` | Open-access versus subscription comparison over all 10,758 records. |
-| `06_fig3.py` | Main-text Fig. 3. |
+| `06_fig3.py` | Main-text Fig. 3 (one denominator per panel). |
 | `07_hand_labels.py` | Precision and recall of the improvement rule, and the hand-labelled paired result. |
 | `data/` | Record identifiers (EID, DOI), all rule outputs, retrieval log, reading verdicts and hand labels. |
 
@@ -41,4 +41,4 @@ python 07_hand_labels.py     # runs from data/ alone
 
 ## Hand labels
 
-`data/hand_labels_85.csv` is a random sample of 85 records (60 flagged and 25 not flagged by the improvement rule, which is applied to title, abstract and keyword metadata); their abstracts were labelled blind to the rule output. `data/hand_labels_134.csv` holds labels for the abstracts of all 134 full-text papers. Label Y means the abstract claims an advantage of the flow or continuous process over batch or conventional processing, stated explicitly or clearly implied. `data/metric_verification.csv` records the reading of every full text that mentions a green metric.
+`data/hand_labels_85.csv` is a random sample of 85 abstracts (60 flagged and 25 not flagged by the improvement rule) labelled blind to the rule output. `data/hand_labels_134.csv` holds labels for the abstracts of all 134 full-text papers. Label Y means the abstract claims an advantage of the flow or continuous process over batch or conventional processing, stated explicitly or clearly implied. `data/metric_verification.csv` records the reading of every full text that mentions a green metric.

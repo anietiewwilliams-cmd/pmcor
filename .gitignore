@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+*.egg-info/
+build/
+dist/
+literature_analysis/pdfs/
+literature_analysis/txt/
+literature_analysis/scopus_*.csv
+_site/
+.jupyterlite.doit.db

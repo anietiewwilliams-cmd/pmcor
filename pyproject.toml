@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "pmcor"
-version = "0.1.1"
+version = "0.2.1"
 description = "Plan-Measure-Compute-Optimize/Report: boundary-aware green metrics for flow chemistry records"
 readme = "README.md"
 requires-python = ">=3.9"
@@ -21,3 +21,6 @@ pmcor = "pmcor.cli:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]
+
+[tool.setuptools.package-data]
+pmcor = ["examples/*.json"]

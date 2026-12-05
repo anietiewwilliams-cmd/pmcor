@@ -1,8 +1,11 @@
 # pmcor
 
+[![tests](https://github.com/anietiewwilliams-cmd/pmcor/actions/workflows/tests.yml/badge.svg)](https://github.com/anietiewwilliams-cmd/pmcor/actions/workflows/tests.yml)
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/anietiewwilliams-cmd/pmcor/blob/main/notebooks/pmcor_demo.ipynb)
+
 **Plan → Measure → Compute → Optimize & Report.** Boundary-aware green metrics for flow (and batch) chemistry records.
 
-`pmcor` turns a plain JSON record of a process (inputs by stage, pumped streams, product, energy) into PMI, E-factor (by waste class), solvent intensity with CHEM21 class, energy intensity, atom economy and RME. It also flags the accounting errors that most often decide a batch-versus-flow verdict by accident:
+`pmcor` turns a plain JSON record of a process (inputs by stage, pumped streams, product, energy) into PMI, E-factor (by waste class), solvent intensity with CHEM21 class, energy intensity, atom economy and RME. It also flags the accounting choices that most often decide a batch-versus-flow verdict by accident:
 
 - **Asymmetric boundaries.** One route includes workup and the other does not.
 - **Stages declared but empty.** "No workup required" is asserted, not shown.
@@ -10,29 +13,35 @@
 - **Energy from residence time instead of operating time.** Common in flow.
 - **Assumed quantities and nameplate power.** These are surfaced, not hidden.
 
-It has no runtime dependencies. Plotting needs `matplotlib`.
+## Three ways to run it
 
-## Install
+| Option | What you need | How |
+|---|---|---|
+| In the browser | Nothing installed; Python runs locally in the browser (WebAssembly) | Open the **[pmcor browser version](https://anietiewwilliams-cmd.github.io/pmcor/lab/index.html?path=pmcor_demo.ipynb)** |
+| Google Colab | A Google account | Click the Colab badge above |
+| Locally | Python 3.9 or newer | `pip install "pmcor @ git+https://github.com/anietiewwilliams-cmd/pmcor@v0.2.1"` |
 
-```bash
-pip install -e .            # from a clone
-pip install -e ".[plot,test]"
-```
+pmcor uses only the Python standard library. It has **no third-party runtime dependencies**, so updates to other packages cannot break it. Tests run monthly on Python 3.9–3.13 on Linux, macOS and Windows. Plotting in the example script is optional and uses matplotlib if present.
 
 ## Use
 
 ```bash
-pmcor compute examples/ch3_srn1_batch.json
-pmcor compare examples/ch3_srn1_batch.json examples/ch3_srn1_flow.json --boundary reaction
+pmcor examples                                   # list the records shipped with pmcor
+pmcor compute record.json --boundary reaction,workup
+pmcor compare batch.json flow.json --boundary reaction,workup
+pmcor scenarios batch.json flow.json             # the same pair under four boundaries
 ```
 
 ```python
 import pmcor
-batch = pmcor.load("examples/ch3_srn1_batch.json")
-res = pmcor.compute(batch)             # declared boundary
-print(pmcor.summary(res, batch))
-cmp = pmcor.compare(batch, pmcor.load("examples/ch3_srn1_flow.json"))
-print(cmp.ratios, cmp.warnings)
+flow  = pmcor.example("lit_prieschl_flow_esi")    # Prieschl et al., Green Chem. 2020
+batch = pmcor.example("lit_prieschl_LAH_esi")
+print(pmcor.summary(pmcor.compute(flow, ["reaction", "workup"]), flow))
+
+ss = pmcor.boundary_scenarios(batch, flow)        # A, C (symmetric); B1, B2 (asymmetric)
+for key, s in ss.scenarios.items():
+    print(key, round(s.ratio, 2), s.favoured)     # ratio = batch PMI / flow PMI
+print("reverses:", ss.reverses)                   # True: the boundary decides this comparison
 ```
 
 ## Record format
@@ -57,33 +66,57 @@ print(cmp.ratios, cmp.warnings)
 }
 ```
 
-- **Amounts.** Each material can be given as `mass_g`, `mass_mg`, `volume_mL` (the density is looked up for common solvents), or `mmol` with `formula`/`mw`.
-- **Flow streams.** These are converted to masses as flow rate × operating time. The operating time comes from `run_time_min`, or from `run_basis`, which is the time needed to deliver *n* mmol of a named solute.
-- **Literature values.** Values that cannot be recomputed can be entered under `"reported"` and are flagged as such.
+- **Amounts.** Each material can be given as `mass_g`, `mass_mg`, `volume_mL` (density looked up for common solvents and their abbreviations, e.g. MeOH, EtOAc, DCM), or `mmol` with `formula`/`mw`.
+- **Flow streams.** Converted to masses as flow rate × operating time. The operating time comes from `run_time_min`, or from `run_basis`, the time needed to deliver *n* mmol of a named solute.
+- **Literature values.** Values that cannot be recomputed can be entered under `"reported"` (optionally with `"pmi_by_stage"`) and are flagged as such.
 
-## Reproducing the Perspective
+## Reproducing the article
 
-This repository accompanies A. W. Williams, F. M. Wariri and K. M. Gilmore, "Is green chemistry dead in flow? Closing the metrics gap with open, boundary-aware accounting", *Green Chem.* (submitted).
+This repository accompanies A. W. Williams, F. M. Wariri and K. M. Gilmore, "Measuring the sustainability of flow chemistry: green metrics, system boundaries and a reporting standard" (*Green Chem.*, submitted).
 
 ```bash
-python scripts/thesis_casestudies.py   # writes results/summary.md, CSVs and figures/
-python scripts/triemer_sweep.py        # Fig. 7
-pytest -q
+python scripts/independent_casestudies.py   # Table 2 (validation) and Fig. 6 (boundary scenarios)
+python -m pytest -q
 ```
 
-The artemisinin case (Fig. 7) uses the published inventory of Triemer et al., *Angew. Chem. Int. Ed.*, 2018, **57**, 5525: `examples/lit_triemer_artemisinin.json`, `examples/lit_triemer_photooxidation.json` and `scripts/triemer_sweep.py`.
+## Recording a process as it runs
 
-The literature analysis (the metrics-gap survey) is in [`literature_analysis/`](literature_analysis/README.md).
+`LiveRun` is meant to be called from the script that drives the pumps, so that the
+record is written while the experiment happens rather than reassembled from a notebook
+afterwards. It writes to disk after every call, so an interrupted run loses nothing.
 
-All thesis calculations are **retrospective**. They use experimental records archived in A. W. Williams, PhD thesis, University of Connecticut (2026), not live instrument streams. Every assumed quantity is marked `"assumed": true` in `examples/`.
+```python
+from pmcor.live import LiveRun
+
+run = LiveRun("citronellol photooxidation", "live_citronellol.json",
+              boundary=["reaction", "workup", "purification"])
+run.reactant("citronellol", g=3.13, formula="C10H20O")
+run.catalyst("TPP", mg=31)
+run.solvent("acetone", mL=40)
+run.energy("427 nm LED", W=50)
+
+run.start()                      # when the pumps reach steady state
+...
+run.stop()                       # fixes the operating time, and the lamp duration with it
+
+run.solvent("ethyl acetate", mL=90, stage="workup", role="extraction")
+run.product("rose oxide", g=1.85, formula="C10H18O", limiting_mmol=20)
+print(run.report())
+```
+
+Charge the solution you prepared **or** log the pumped stream, not both; doing both
+counts the solvent twice. See `scripts/live_run_template.py`.
+
+Every worked example uses inventories transcribed from the ESI of the cited peer-reviewed studies. The literature analysis (the metrics-gap survey) is in [`literature_analysis/`](literature_analysis/README.md).
 
 ## Scope and limits
 
 - Mass-based metrics are gate-to-gate within the declared stages. `pmcor` is not an LCA tool. Its records are meant to serve as the inventory for one.
+- Convergent routes and recycle loops are not modelled explicitly; multistep processes are entered as stages. Start-up, shutdown and cleaning are counted only when entered as stages.
 - Energy intensity at laboratory scale reflects the equipment, not the chemistry. Compare within one platform, and report the source (metered or nameplate).
 - CHEM21 rankings are the final categories from Prat et al., *Green Chem.*, 2016, **18**, 288. Override `chem21` for anything not listed.
 
 ## Licence and citation
 
 Code: MIT licence (see `LICENSE`). Data files in `literature_analysis/data/`: CC BY 4.0.
-If you use pmcor, please cite the Perspective above and the archived software (see `CITATION.cff`).
+If you use pmcor, please cite the article above and the archived software (see `CITATION.cff`).

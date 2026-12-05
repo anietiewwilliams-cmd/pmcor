@@ -1,0 +1,28 @@
+{
+  "title": "pmcor: boundary-aware green metrics for flow chemistry records",
+  "description": "pmcor turns machine-readable process records into boundary-aware green metrics (PMI by stage, E-factor, solvent intensity with CHEM21 class, energy intensity, atom economy, RME) and flags accounting choices that decide batch-versus-flow comparisons. Includes the scripts, process records and literature-analysis data accompanying the article 'Measuring the sustainability of flow chemistry: green metrics, system boundaries and a reporting standard'.",
+  "upload_type": "software",
+  "license": "MIT",
+  "creators": [
+    {
+      "name": "Williams, Anietie W.",
+      "affiliation": "Department of Chemistry, University of Connecticut"
+    },
+    {
+      "name": "Wariri, Faith M.",
+      "affiliation": "Department of Computer Science and Engineering, University of Connecticut"
+    },
+    {
+      "name": "Gilmore, Kerry M.",
+      "affiliation": "Institute of Materials Science, University of Connecticut"
+    }
+  ],
+  "keywords": [
+    "green chemistry",
+    "flow chemistry",
+    "process mass intensity",
+    "green metrics",
+    "sustainability"
+  ],
+  "version": "0.2.0"
+}

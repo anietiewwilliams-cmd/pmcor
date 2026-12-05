@@ -94,5 +94,17 @@ SOLVENTS = {
 CHEM21_ORDER = ["Recommended", "Problematic", "Hazardous", "Highly hazardous", "Not ranked"]
 
 
+# Common abbreviations mapped to the entries above.
+ALIASES = {
+    "h2o": "water", "etoh": "ethanol", "meoh": "methanol", "ipa": "isopropanol", "2-propanol": "isopropanol",
+    "etoac": "ethyl acetate", "ea": "ethyl acetate", "tbuoh": "tert-butanol", "t-buoh": "tert-butanol",
+    "tetrahydrofuran": "thf", "2-methyltetrahydrofuran": "2-methf", "mecn": "acetonitrile", "acn": "acetonitrile",
+    "dimethyl sulfoxide": "dmso", "n-hexane": "hexane", "dcm": "dichloromethane", "ch2cl2": "dichloromethane",
+    "dioxane": "1,4-dioxane", "tbme": "mtbe", "methyl tert-butyl ether": "mtbe", "et2o": "diethyl ether",
+    "ether": "diethyl ether", "n-heptane": "heptane",
+}
+
+
 def solvent(name: str) -> Optional[SolventData]:
-    return SOLVENTS.get(name.strip().lower())
+    key = name.strip().lower()
+    return SOLVENTS.get(ALIASES.get(key, key))

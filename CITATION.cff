@@ -1,9 +1,9 @@
 cff-version: 1.2.0
-message: "If you use this software, please cite it as below."
+message: "If you use pmcor, please cite both the software and the paper it supports."
 title: "pmcor: boundary-aware green metrics for flow chemistry records"
 version: 0.2.1
-date-released: 2026-12-30
 license: MIT
+type: software
 authors:
   - family-names: Williams
     given-names: Anietie W.
@@ -11,7 +11,14 @@ authors:
   - family-names: Wariri
     given-names: Faith M.
     affiliation: "Department of Computer Science and Engineering, University of Connecticut"
+  - family-names: Kamya
+    given-names: Vicent
+    affiliation: "Department of Chemistry, University of Connecticut"
   - family-names: Gilmore
     given-names: Kerry M.
-    affiliation: "Institute of Materials Science, University of Connecticut"
-keywords: [green chemistry, flow chemistry, process mass intensity, green metrics, sustainability]
+    affiliation: "Department of Chemistry, University of Connecticut"
+keywords:
+  - green chemistry
+  - flow chemistry
+  - process mass intensity
+  - system boundaries

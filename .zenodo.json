@@ -1,28 +1,19 @@
 {
   "title": "pmcor: boundary-aware green metrics for flow chemistry records",
-  "description": "pmcor turns machine-readable process records into boundary-aware green metrics (PMI by stage, E-factor, solvent intensity with CHEM21 class, energy intensity, atom economy, RME) and flags accounting choices that decide batch-versus-flow comparisons. Includes the scripts, process records and literature-analysis data accompanying the article 'Measuring the sustainability of flow chemistry: green metrics, system boundaries and a reporting standard'.",
+  "version": "0.2.1",
+  "description": "<p>pmcor computes boundary-aware green metrics (process mass intensity, E-factor, solvent and energy intensity, atom economy, reaction mass efficiency) from declarative process records, and reports them under explicitly declared system boundaries. Pure Python standard library, no dependencies, Python 3.9 or later.</p><p>Supporting software for: A. W. Williams, F. M. Wariri, V. Kamya and K. M. Gilmore, <em>Measuring the Sustainability of Flow Chemistry: Green Metrics, System Boundaries and a Reporting Standard</em>, Green Chemistry.</p>",
   "upload_type": "software",
-  "license": "MIT",
+  "license": "mit",
+  "access_right": "open",
   "creators": [
-    {
-      "name": "Williams, Anietie W.",
-      "affiliation": "Department of Chemistry, University of Connecticut"
-    },
-    {
-      "name": "Wariri, Faith M.",
-      "affiliation": "Department of Computer Science and Engineering, University of Connecticut"
-    },
-    {
-      "name": "Gilmore, Kerry M.",
-      "affiliation": "Institute of Materials Science, University of Connecticut"
-    }
+    { "name": "Williams, Anietie W.", "affiliation": "Department of Chemistry, University of Connecticut" },
+    { "name": "Wariri, Faith M.",    "affiliation": "Department of Computer Science and Engineering, University of Connecticut" },
+    { "name": "Kamya, Vicent",       "affiliation": "Department of Chemistry, University of Connecticut" },
+    { "name": "Gilmore, Kerry M.",   "affiliation": "Department of Chemistry, University of Connecticut" }
   ],
   "keywords": [
-    "green chemistry",
-    "flow chemistry",
-    "process mass intensity",
-    "green metrics",
-    "sustainability"
+    "green chemistry", "flow chemistry", "process mass intensity", "E-factor",
+    "system boundaries", "green metrics", "reproducible reporting"
   ],
-  "version": "0.2.0"
+  "language": "eng"
 }
